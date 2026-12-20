@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Triad - palet "Obsidian Mono" (dark-first)
+  Ganti seluruh isi res/values/colors.xml dengan file ini.
+
+  PENTING
+  1. Semua nama lama duo_* DIPERTAHANKAN supaya kode tidak gagal build.
+     Nilainya yang berubah. Nama yang ditandai DEPRECATED adalah alias
+     sementara: hapus setelah semua pemanggilnya dimigrasi.
+  2. Jika ada res/values-night/colors.xml, hapus atau samakan isinya.
+     Shell sekarang dark-only, jadi satu set warna saja.
+  3. File ini saja TIDAK cukup. Baca docs di TRIAD-UI-REVIEW.md bagian
+     "Perubahan kode wajib bersamaan dengan colors.xml". Tanpa itu:
+     ikon status bar tidak terlihat dan snackbar berubah jadi terang
+     dengan tombol aksi berkontras rendah.
+  4. Angka kontras dihitung dengan rumus WCAG 2.x.
+-->
+<resources>
+
+    <!-- ===== Permukaan (makin tinggi = makin terang) ===== -->
+    <color name="duo_background">#0B0B0E</color>        <!-- latar jendela -->
+    <color name="duo_surface">#121216</color>           <!-- kartu, panel -->
+    <color name="duo_surface_variant">#18181D</color>   <!-- dialog, shell selector, pill -->
+    <color name="duo_surface_high">#202026</color>      <!-- BARU: snackbar, menu, elemen terangkat -->
+
+    <!-- ===== Teks ===== -->
+    <color name="duo_text">#F2F2EE</color>              <!-- 16,65:1 di surface -->
+    <color name="duo_muted">#B4B4B0</color>             <!-- 8,98:1 di surface -->
+    <color name="duo_text_tertiary">#8E8E8A</color>     <!-- BARU: 5,68:1 di surface. Caption, meta -->
+
+    <!-- ===== Garis ===== -->
+    <color name="duo_outline">#2A2A31</color>           <!-- hairline dekoratif saja (1,31:1) -->
+    <color name="duo_outline_strong">#6B6B75</color>    <!-- border input dan kontrol: 3,55:1 di surface -->
+
+    <!-- ===== Leader (ungu lembut) ===== -->
+    <color name="duo_primary">#A99BFF</color>           <!-- 7,85:1 di surface -->
+    <color name="duo_on_primary">#0B0B0E</color>        <!-- 8,25:1 di atas duo_primary -->
+    <color name="duo_primary_soft">#221F36</color>      <!-- wadah tint. Teks duo_primary di atasnya 6,70:1 -->
+
+    <!-- ===== Worker (koral) ===== -->
+    <color name="duo_secondary">#F0829C</color>         <!-- 7,46:1 di surface -->
+    <color name="duo_on_secondary">#0B0B0E</color>      <!-- 7,84:1 di atas duo_secondary -->
+    <color name="duo_secondary_soft">#2E1B22</color>    <!-- wadah tint. Teks duo_secondary di atasnya 6,46:1 -->
+
+    <!-- ===== Status semantik ===== -->
+    <color name="duo_warning">#E8B04A</color>           <!-- 9,56:1 di surface. Juga untuk status "Diproses" -->
+    <color name="duo_warning_surface">#2A2213</color>   <!-- 8,04:1 untuk teks duo_warning -->
+    <color name="duo_danger">#FF7A70</color>            <!-- 7,36:1 di surface -->
+    <color name="duo_danger_soft">#2E1816</color>       <!-- 6,57:1 untuk teks duo_danger -->
+    <color name="duo_success">#5FD3A0</color>           <!-- 10,07:1 di surface -->
+    <color name="duo_success_soft">#13261D</color>      <!-- 8,55:1 untuk teks duo_success -->
+
+    <!-- ===== Selector bar atas ===== -->
+    <color name="duo_selector_inactive">@color/duo_muted</color>             <!-- 8,50:1 di surface_variant -->
+    <color name="duo_selector_active_secondary">@color/duo_secondary</color>
+    <color name="duo_selector_active">#F2F2EE</color>        <!-- BARU: indikator monokrom (langkah 4 di backlog) -->
+    <color name="duo_on_selector_active">#0B0B0E</color>     <!-- BARU: 17,51:1 di atas duo_selector_active -->
+
+    <!-- ===== Merek ===== -->
+    <color name="duo_brand_black">#000000</color>       <!-- tile logo. JANGAN diubah -->
+
+    <!-- ===== Scrim ===== -->
+    <color name="duo_scrim">#99000000</color>           <!-- BARU: 60 persen hitam di belakang dialog atau sheet -->
+
+    <!-- ===== DEPRECATED: alias. Hapus setelah migrasi ===== -->
+    <!-- Dashboard dulu hitam sendiri. Sekarang memakai permukaan yang sama dengan shell. -->
+    <color name="duo_dashboard_bg">@color/duo_surface</color>
+    <color name="duo_dashboard_panel">@color/duo_surface_variant</color>
+    <color name="duo_dashboard_text">@color/duo_text</color>
+    <color name="duo_dashboard_muted">@color/duo_muted</color>
+    <color name="duo_dashboard_outline">@color/duo_outline</color>
+    <!-- Kuning #F5C518 dihapus. Status "Diproses" kini amber semantik. -->
+    <color name="duo_dashboard_accent">@color/duo_warning</color>
+
+    <!-- Emas dulu dipakai untuk prioritas Normal. Disamakan ke warning. -->
+    <color name="duo_gold">@color/duo_warning</color>
+    <color name="duo_gold_soft">@color/duo_warning_surface</color>
+
+    <!-- Hanya dipakai DuoTextureView (blob pastel). Dibuat sangat gelap dan nyaris tak terlihat.
+         Rekomendasi: hapus DuoTextureView sama sekali. -->
+    <color name="duo_peach">#2A1D1F</color>
+    <!-- Juga dipakai satu badge (MainActivity sekitar baris 3237) berpasangan dengan duo_primary. -->
+    <color name="duo_blue_soft">#1B2236</color>
+
+</resources>
